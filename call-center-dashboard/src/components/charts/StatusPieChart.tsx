@@ -6,18 +6,23 @@ import {
   Tooltip,
   Legend,
 } from 'recharts';
-import type { CallStatusDistribution } from '../../types/call';
+
+interface StatusData {
+  status: string;
+  count: number;
+  percentage: number;
+}
 
 interface StatusPieChartProps {
-  data: CallStatusDistribution[];
+  data: StatusData[];
 }
 
 const COLORS: Record<string, string> = {
-  completed: '#059669',
-  in_progress: '#0284c7',
-  missed: '#64748b',
-  escalated: '#d97706',
-  transferred: '#6366f1',
+  completed: '#059669',    // success (green)
+  in_progress: '#C89519',  // gold-600 (no blue)
+  missed: '#64748b',       // secondary
+  escalated: '#d97706',    // warning
+  transferred: '#DAA520',  // primary (golden)
 };
 
 const STATUS_LABELS: Record<string, string> = {
@@ -37,8 +42,8 @@ export function StatusPieChart({ data }: StatusPieChartProps) {
   }));
 
   return (
-    <div className="bg-icp-surface rounded-xl border border-icp-gray-200 p-6">
-      <h3 className="text-lg font-semibold text-icp-gray-800 mb-6">
+    <div className="bg-white rounded-xl border border-neutral-200/60 shadow-soft p-6">
+      <h3 className="text-lg font-semibold text-secondary-800 mb-6">
         Call Status Distribution
       </h3>
       <div className="h-80">
@@ -65,9 +70,9 @@ export function StatusPieChart({ data }: StatusPieChartProps) {
             <Tooltip
               contentStyle={{
                 backgroundColor: '#ffffff',
-                border: '1px solid #e2e8f0',
+                border: '1px solid #e5e5e5',
                 borderRadius: '8px',
-                boxShadow: '0 4px 6px -1px rgba(0, 0, 0, 0.1)',
+                boxShadow: '0 4px 16px rgba(0, 0, 0, 0.08)',
               }}
               formatter={(value, name) => [
                 `${value} calls`,

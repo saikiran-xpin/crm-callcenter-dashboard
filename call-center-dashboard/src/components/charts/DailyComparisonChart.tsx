@@ -16,8 +16,8 @@ interface DailyComparisonChartProps {
 
 export function DailyComparisonChart({ data }: DailyComparisonChartProps) {
   return (
-    <div className="bg-icp-surface rounded-xl border border-icp-gray-200 p-6">
-      <h3 className="text-lg font-semibold text-icp-gray-800 mb-6">
+    <div className="bg-white rounded-xl border border-neutral-200/60 shadow-soft p-6">
+      <h3 className="text-lg font-semibold text-secondary-800 mb-6">
         Today vs Yesterday
       </h3>
       <div className="h-80">
@@ -26,24 +26,24 @@ export function DailyComparisonChart({ data }: DailyComparisonChartProps) {
             data={data}
             margin={{ top: 5, right: 30, left: 0, bottom: 5 }}
           >
-            <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
+            <CartesianGrid strokeDasharray="3 3" stroke="#e5e5e5" />
             <XAxis
               dataKey="label"
               tick={{ fill: '#64748b', fontSize: 12 }}
-              tickLine={{ stroke: '#cbd5e1' }}
-              axisLine={{ stroke: '#cbd5e1' }}
+              tickLine={{ stroke: '#d4d4d4' }}
+              axisLine={{ stroke: '#d4d4d4' }}
             />
             <YAxis
               tick={{ fill: '#64748b', fontSize: 12 }}
-              tickLine={{ stroke: '#cbd5e1' }}
-              axisLine={{ stroke: '#cbd5e1' }}
+              tickLine={{ stroke: '#d4d4d4' }}
+              axisLine={{ stroke: '#d4d4d4' }}
             />
             <Tooltip
               contentStyle={{
                 backgroundColor: '#ffffff',
-                border: '1px solid #e2e8f0',
+                border: '1px solid #e5e5e5',
                 borderRadius: '8px',
-                boxShadow: '0 4px 6px -1px rgba(0, 0, 0, 0.1)',
+                boxShadow: '0 4px 16px rgba(0, 0, 0, 0.08)',
               }}
               labelStyle={{ color: '#1e293b', fontWeight: 600 }}
             />
@@ -57,7 +57,7 @@ export function DailyComparisonChart({ data }: DailyComparisonChartProps) {
             <Bar
               dataKey="today"
               name="Today"
-              fill="#0f4c5c"
+              fill="#DAA520"
               radius={[4, 4, 0, 0]}
             />
             <Bar

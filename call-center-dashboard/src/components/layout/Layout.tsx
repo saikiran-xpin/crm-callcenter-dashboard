@@ -5,7 +5,7 @@ import { Footer } from './Footer';
 
 export function Layout() {
   return (
-    <div className="flex min-h-screen bg-icp-bg">
+    <div className="flex min-h-screen bg-secondary-50">
       <Sidebar />
       <div className="flex-1 flex flex-col">
         <Header />

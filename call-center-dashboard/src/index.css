@@ -2,6 +2,7 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Base styles */
 * {
   margin: 0;
   padding: 0;
@@ -28,21 +29,160 @@ body {
   flex-direction: column;
 }
 
+/* Component layer - ICP Design System */
+@layer components {
+  /* Button variants */
+  .btn-primary {
+    @apply bg-primary-600 hover:bg-primary-700 text-white font-medium py-2.5 px-4 rounded-lg shadow-soft hover:shadow-medium transition-all duration-200;
+  }
+
+  .btn-secondary {
+    @apply bg-white hover:bg-neutral-50 text-secondary-700 font-medium py-2.5 px-4 rounded-lg border border-neutral-200 shadow-soft hover:shadow-medium transition-all duration-200;
+  }
+
+  .btn-ghost {
+    @apply bg-transparent hover:bg-neutral-100 text-secondary-600 hover:text-secondary-900 font-medium py-2.5 px-4 rounded-lg transition-all duration-200;
+  }
+
+  .btn-accent {
+    @apply bg-accent-500 hover:bg-accent-600 text-white font-medium py-2.5 px-4 rounded-lg shadow-soft hover:shadow-medium transition-all duration-200;
+  }
+
+  /* Card variants */
+  .card {
+    @apply bg-white border border-neutral-200/60 shadow-soft rounded-xl p-6 backdrop-blur-sm;
+  }
+
+  .card-elevated {
+    @apply bg-white border border-neutral-200/60 shadow-medium hover:shadow-strong rounded-xl p-6 transition-all duration-200;
+  }
+
+  .card-accent {
+    @apply bg-gradient-to-br from-accent-50 to-primary-50 border border-accent-200/60 shadow-soft rounded-xl p-6;
+  }
+
+  /* Input variants */
+  .input {
+    @apply w-full px-4 py-3 border border-neutral-200 rounded-lg shadow-soft focus:ring-2 focus:ring-primary-500 focus:border-primary-500 outline-none transition-all duration-200 placeholder:text-neutral-400;
+  }
+
+  .input-search {
+    @apply w-full pl-10 pr-4 py-3 border border-neutral-200 rounded-lg shadow-soft focus:ring-2 focus:ring-primary-500 focus:border-primary-500 outline-none transition-all duration-200 placeholder:text-neutral-400;
+  }
+
+  /* Layout components */
+  .sidebar {
+    @apply bg-white border-r border-neutral-200/60 h-full min-h-screen;
+  }
+
+  .main-content {
+    @apply bg-neutral-50/50 flex-1 min-h-screen;
+  }
+
+  .header-professional {
+    @apply sticky top-0 z-50 bg-white/95 backdrop-blur-lg border-b border-neutral-200/60;
+  }
+
+  /* Section spacing */
+  .section-spacing {
+    @apply py-8 px-6;
+  }
+
+  .content-max-width {
+    @apply max-w-7xl mx-auto;
+  }
+}
+
 /* Scrollbar styling */
 ::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
+  width: 6px;
+  height: 6px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #f1f5f9;
+  background: #f5f5f5;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #cbd5e1;
-  border-radius: 4px;
+  background: #d4d4d4;
+  border-radius: 3px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #94a3b8;
+  background: #a3a3a3;
+}
+
+/* Custom scrollbar class */
+.scrollbar-custom {
+  scrollbar-width: thin;
+  scrollbar-color: #d4d4d4 transparent;
+}
+
+.scrollbar-custom::-webkit-scrollbar {
+  width: 6px;
+}
+
+.scrollbar-custom::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.scrollbar-custom::-webkit-scrollbar-thumb {
+  background-color: #d4d4d4;
+  border-radius: 3px;
+}
+
+.scrollbar-custom::-webkit-scrollbar-thumb:hover {
+  background-color: #a3a3a3;
+}
+
+/* Animation utilities */
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slide-up {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes scale-in {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.animate-fade-in {
+  animation: fade-in 0.3s ease-out;
+}
+
+.animate-slide-up {
+  animation: slide-up 0.4s ease-out;
+}
+
+.animate-scale-in {
+  animation: scale-in 0.3s ease-out;
+}
+
+/* Glass effect for overlays */
+.glass {
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+/* Focus visible styles */
+.focus-ring {
+  @apply focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2;
 }

@@ -23,18 +23,18 @@ const navItems = [
 
 export function Sidebar() {
   return (
-    <aside className="w-64 bg-icp-primary min-h-screen flex flex-col">
+    <aside className="w-64 bg-primary-900 text-neutral-50 min-h-screen flex flex-col">
       {/* Logo Section */}
-      <div className="h-16 flex items-center px-6 border-b border-icp-primary-light/20">
+      <div className="h-16 flex items-center px-6 border-b border-primary-800/60">
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 bg-white/10 rounded-lg flex items-center justify-center">
-            <svg className="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
-            </svg>
-          </div>
+          <img
+            src="/crm/logo.png"
+            alt="ICP Logo"
+            className="h-10 w-auto object-contain"
+          />
           <div>
             <h2 className="text-white font-semibold text-lg tracking-tight">ICP</h2>
-            <p className="text-white/60 text-xs">Call Center Analytics</p>
+            <p className="text-amber-100 text-xs">Call Center Analytics</p>
           </div>
         </div>
       </div>
@@ -48,10 +48,10 @@ export function Sidebar() {
                 to={item.to}
                 end={item.to === '/'}
                 className={({ isActive }) =>
-                  `flex items-center gap-3 px-4 py-3 rounded-lg transition-colors ${
+                  `flex items-center gap-3 px-4 py-3 rounded-lg transition-all duration-200 ${
                     isActive
-                      ? 'bg-white/15 text-white'
-                      : 'text-white/70 hover:bg-white/10 hover:text-white'
+                      ? 'bg-primary-500 text-white shadow-medium'
+                      : 'text-amber-100 hover:bg-primary-800 hover:text-white'
                   }`
                 }
               >
@@ -64,13 +64,13 @@ export function Sidebar() {
       </nav>
 
       {/* System Info */}
-      <div className="px-4 py-4 border-t border-icp-primary-light/20">
-        <div className="bg-white/5 rounded-lg p-4">
+      <div className="px-4 py-4 border-t border-primary-800/60">
+        <div className="bg-primary-800 rounded-lg p-4">
           <div className="flex items-center gap-2 mb-2">
-            <div className="w-2 h-2 rounded-full bg-icp-success" />
-            <span className="text-white/80 text-sm font-medium">AI Agent Active</span>
+            <div className="w-2 h-2 rounded-full bg-success animate-pulse" />
+            <span className="text-amber-100 text-sm font-medium">AI Agent Active</span>
           </div>
-          <p className="text-white/50 text-xs">
+          <p className="text-amber-100/80 text-xs">
             Processing calls in real-time
           </p>
         </div>

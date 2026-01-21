@@ -8,23 +8,23 @@ interface StatusBadgeProps {
 const statusConfig: Record<CallStatus, { label: string; className: string }> = {
   completed: {
     label: 'Completed',
-    className: 'bg-icp-success-light text-icp-success',
+    className: 'bg-success-light text-success-dark',
   },
   in_progress: {
     label: 'In Progress',
-    className: 'bg-icp-info-light text-icp-info',
+    className: 'bg-info-light text-info-dark',
   },
   missed: {
     label: 'Missed',
-    className: 'bg-icp-gray-200 text-icp-gray-600',
+    className: 'bg-neutral-200 text-secondary-600',
   },
   escalated: {
     label: 'Escalated',
-    className: 'bg-icp-warning-light text-icp-warning',
+    className: 'bg-warning-light text-warning-dark',
   },
   transferred: {
     label: 'Transferred',
-    className: 'bg-icp-info-light text-icp-info',
+    className: 'bg-primary-100 text-primary-700',
   },
 };
 

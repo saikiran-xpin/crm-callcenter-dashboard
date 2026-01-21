@@ -12,15 +12,20 @@ export function Header() {
     : pageTitle[location.pathname] || 'Dashboard';
 
   return (
-    <header className="h-16 bg-icp-surface border-b border-icp-gray-200 flex items-center justify-between px-6">
+    <header className="h-16 bg-white/95 backdrop-blur-lg border-b border-neutral-200/60 flex items-center justify-between px-6">
       <div className="flex items-center gap-4">
-        <h1 className="text-xl font-semibold text-icp-gray-800">
+        <img
+          src="/crm/logo.png"
+          alt="ICP Logo"
+          className="h-8 w-auto object-contain"
+        />
+        <h1 className="text-xl font-semibold text-secondary-800">
           {currentTitle}
         </h1>
       </div>
 
       <div className="flex items-center gap-4">
-        <div className="text-sm text-icp-gray-500">
+        <div className="text-sm text-secondary-500">
           {new Date().toLocaleDateString('en-US', {
             weekday: 'long',
             year: 'numeric',
@@ -28,10 +33,10 @@ export function Header() {
             day: 'numeric',
           })}
         </div>
-        <div className="w-px h-6 bg-icp-gray-200" />
+        <div className="w-px h-6 bg-neutral-200" />
         <div className="flex items-center gap-2">
-          <div className="w-2 h-2 rounded-full bg-icp-success animate-pulse" />
-          <span className="text-sm text-icp-gray-600">System Active</span>
+          <div className="w-2 h-2 rounded-full bg-success animate-pulse" />
+          <span className="text-sm text-secondary-600">System Active</span>
         </div>
       </div>
     </header>

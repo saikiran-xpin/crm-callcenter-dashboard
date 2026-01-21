@@ -1,9 +1,36 @@
+# Dependencies
 node_modules
+server/node_modules
+
+# Build outputs
 dist
+server/dist
+
+# Version control
 .git
 .gitignore
+
+# Documentation
 *.md
+docs/
+
+# Environment files
 .env*
+*.local
+
+# IDE
 .vscode
 .idea
+
+# Logs
 *.log
+npm-debug.log*
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Test files
+coverage
+*.test.ts
+*.spec.ts

@@ -4,7 +4,7 @@ import { Dashboard, CallsList, CallDetails } from './pages';
 
 function App() {
   return (
-    <BrowserRouter>
+    <BrowserRouter basename="/crm">
       <Routes>
         <Route path="/" element={<Layout />}>
           <Route index element={<Dashboard />} />

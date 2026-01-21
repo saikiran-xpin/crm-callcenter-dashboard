@@ -12,26 +12,26 @@ interface KPICardProps {
 
 export function KPICard({ title, value, subtitle, icon, trend, variant = 'default' }: KPICardProps) {
   const variantStyles = {
-    default: 'bg-icp-surface border-icp-gray-200',
-    highlight: 'bg-icp-primary text-white border-icp-primary',
-    warning: 'bg-icp-warning-light border-icp-warning/30',
+    default: 'bg-white border-neutral-200/60 shadow-soft',
+    highlight: 'bg-gradient-to-br from-primary-500 to-primary-600 text-white border-primary-400 shadow-medium',
+    warning: 'bg-warning-light border-warning/30 shadow-soft',
   };
 
   const textStyles = {
     default: {
-      title: 'text-icp-gray-500',
-      value: 'text-icp-gray-900',
-      subtitle: 'text-icp-gray-400',
+      title: 'text-secondary-500',
+      value: 'text-secondary-900',
+      subtitle: 'text-secondary-400',
     },
     highlight: {
-      title: 'text-white/70',
+      title: 'text-white/80',
       value: 'text-white',
-      subtitle: 'text-white/60',
+      subtitle: 'text-white/70',
     },
     warning: {
-      title: 'text-icp-warning',
-      value: 'text-icp-gray-900',
-      subtitle: 'text-icp-gray-500',
+      title: 'text-warning-dark',
+      value: 'text-secondary-900',
+      subtitle: 'text-secondary-500',
     },
   };
 
@@ -52,7 +52,7 @@ export function KPICard({ title, value, subtitle, icon, trend, variant = 'defaul
           )}
           {trend && (
             <div className={`flex items-center gap-1 mt-2 text-sm ${
-              trend.isPositive ? 'text-icp-success' : 'text-icp-error'
+              trend.isPositive ? 'text-success' : 'text-error'
             }`}>
               <svg
                 className={`w-4 h-4 ${!trend.isPositive ? 'rotate-180' : ''}`}
@@ -68,7 +68,7 @@ export function KPICard({ title, value, subtitle, icon, trend, variant = 'defaul
         </div>
         {icon && (
           <div className={`p-3 rounded-lg ${
-            variant === 'highlight' ? 'bg-white/10' : 'bg-icp-gray-100'
+            variant === 'highlight' ? 'bg-white/20' : 'bg-primary-50'
           }`}>
             {icon}
           </div>
